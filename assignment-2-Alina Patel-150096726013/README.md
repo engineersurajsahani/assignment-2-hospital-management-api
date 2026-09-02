@@ -4,10 +4,6 @@ A full-stack Hospital Management System built using **React.js, Node.js, Express
 
 The application allows users to register and log in, and provides complete CRUD functionality for managing hospitals, including hospital details, total beds, and available beds.
 
-## 🌐 Live Project
-
-🔗 **Live Website:** https://hospital-management-mahekyadav.netlify.app/
-
 ---
 
 ## ✨ Features
