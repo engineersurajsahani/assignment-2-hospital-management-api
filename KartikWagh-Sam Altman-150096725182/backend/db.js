@@ -1,5 +1,5 @@
 const mongoose = require("mongoose");
-
+//mongodb connection file
 const connectDB = async () => {
     try {
         await mongoose.connect(process.env.MONGO_URI);
