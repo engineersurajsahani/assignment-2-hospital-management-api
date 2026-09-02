@@ -6,7 +6,7 @@ const passport = require("passport");
 
 const User = require("../models/User");
 
-
+//passport used for authentication and bcrypt js used
 router.post("/register", async (req, res) => {
 
     try {
