@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Management</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container nav-content">
+            <div class="brand">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+                <span>MedConnect</span>
+            </div>
+            <div class="nav-links">
+                <div id="unauth-links">
+                    <button class="btn btn-ghost" onclick="app.showModal('login-modal')">Login</button>
+                    <button class="btn btn-primary" onclick="app.showModal('register-modal')">Register</button>
+                </div>
+                <div id="auth-links" class="hidden">
+                    <span id="user-greeting" class="greeting"></span>
+                    <button class="btn btn-ghost" onclick="app.logout()">Logout</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <header class="hero">
+            <h1>Manage Hospitals with <span class="text-gradient">Ease</span></h1>
+            <p>A simple, powerful, and elegant solution for your healthcare network.</p>
+        </header>
+
+        <section class="dashboard">
+            <div class="dashboard-header">
+                <h2>Hospital Directory</h2>
+                <button class="btn btn-primary" onclick="app.showModal('hospital-modal')" id="add-hospital-btn">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+                    Add Hospital
+                </button>
+            </div>
+            
+            <div class="hospital-grid" id="hospital-grid">
+                <!-- Hospital cards will be injected here -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Login Modal -->
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Welcome Back</h3>
+                <button class="close-btn" onclick="app.hideModal('login-modal')">&times;</button>
+            </div>
+            <form id="login-form" onsubmit="app.login(event)">
+                <div class="form-group">
+                    <label for="login-username">Username</label>
+                    <input type="text" id="login-username" required placeholder="Enter your username">
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" required placeholder="Enter your password">
+                </div>
+                <div id="login-error" class="error-message"></div>
+                <button type="submit" class="btn btn-primary w-100">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="register-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Create Account</h3>
+                <button class="close-btn" onclick="app.hideModal('register-modal')">&times;</button>
+            </div>
+            <form id="register-form" onsubmit="app.register(event)">
+                <div class="form-group">
+                    <label for="reg-username">Username</label>
+                    <input type="text" id="reg-username" required placeholder="Choose a username">
+                </div>
+                <div class="form-group">
+                    <label for="reg-email">Email</label>
+                    <input type="email" id="reg-email" required placeholder="Enter your email">
+                </div>
+                <div class="form-group">
+                    <label for="reg-password">Password</label>
+                    <input type="password" id="reg-password" required placeholder="Create a password">
+                </div>
+                <div id="reg-error" class="error-message"></div>
+                <button type="submit" class="btn btn-primary w-100">Register</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Hospital Form Modal -->
+    <div id="hospital-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="hospital-modal-title">Add Hospital</h3>
+                <button class="close-btn" onclick="app.hideModal('hospital-modal')">&times;</button>
+            </div>
+            <form id="hospital-form" onsubmit="app.saveHospital(event)">
+                <input type="hidden" id="hosp-id">
+                <div class="form-group">
+                    <label for="hosp-name">Hospital Name</label>
+                    <input type="text" id="hosp-name" required placeholder="e.g. City General">
+                </div>
+                <div class="form-group">
+                    <label for="hosp-city">City</label>
+                    <input type="text" id="hosp-city" required placeholder="e.g. New York">
+                </div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="hosp-total-beds">Total Beds</label>
+                        <input type="number" id="hosp-total-beds" required min="1" placeholder="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="hosp-available-beds">Available Beds</label>
+                        <input type="number" id="hosp-available-beds" required min="0" placeholder="0">
+                    </div>
+                </div>
+                <div id="hosp-error" class="error-message"></div>
+                <button type="submit" class="btn btn-primary w-100" id="hosp-submit-btn">Save Hospital</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
