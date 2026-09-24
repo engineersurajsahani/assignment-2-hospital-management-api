@@ -1,5 +1,7 @@
 # Hospitals API
 
+Live Link: https://aditya-kumbhar-assignment-2-hospital.onrender.com
+
 A simple Express.js REST API for managing hospital records, with username/password authentication using Passport.js.
 
 ## Features
