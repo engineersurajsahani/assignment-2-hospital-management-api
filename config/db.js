@@ -1,6 +1,8 @@
 const mongoose = require('mongoose');
+require('dotenv').config();
 
-mongoose.connect("mongodb://localhost:27017/hospital_management");
+const mongoURI = process.env.MONGO_URI || process.env.MONGODB_URI || "mongodb://localhost:27017/hospital_management";
+mongoose.connect(mongoURI);
 
 const db=mongoose.connection;
 
